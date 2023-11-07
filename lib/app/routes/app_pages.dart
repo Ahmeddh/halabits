@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/entry/bindings/entry_binding.dart';
+import '../modules/entry/views/entry_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 
@@ -15,6 +17,11 @@ class AppPages {
       name: _Paths.home,
       page: () => const HomeView(),
       binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.ENTRY,
+      page: () => const EntryView(),
+      binding: EntryBinding(),
     ),
   ];
 }
