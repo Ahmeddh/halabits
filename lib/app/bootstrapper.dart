@@ -4,7 +4,7 @@ import 'package:path_provider/path_provider.dart';
 
 class Bootstrapper {
   static void initialize() {
-    const LDK_NODE_DIR = "LDK_NODE";
+    const dlk_node_dir = "LDK_NODE";
     const esploraURL = "https://mempool.space/testnet/api";
     const network = ldk.Network.Testnet;
   }
