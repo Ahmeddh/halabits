@@ -7,5 +7,7 @@ class Bootstrapper {
     const dlk_node_dir = "LDK_NODE";
     const esploraURL = "https://mempool.space/testnet/api";
     const network = ldk.Network.Testnet;
+
+    late ldk.Node ldkNode;
   }
 }
