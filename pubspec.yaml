@@ -2,10 +2,10 @@ name: halabits
 version: 1.0.0+1
 publish_to: none
 description: A new Flutter project.
-environment:
-  sdk: ">=3.1.3 <4.0.0"
+environment: 
+  sdk: '>=3.1.3 <4.0.0'
 
-dependencies:
+dependencies: 
   cupertino_icons: ^1.0.2
   get: 4.6.6
   bitcoin_icons: ^0.0.4
@@ -24,19 +24,20 @@ dependencies:
   flutter_bloc: ^8.1.3
   confetti: ^0.7.0
   rxdart: ^0.27.7
-  flutter:
+  flutter: 
     sdk: flutter
-  bitcoin_ui_kit:
-    git:
+  bitcoin_ui_kit: 
+    git: 
       url: https://github.com/aniketambore/bitcoinuikit-flutter.git
       ref: alternative-implementation
 
-dev_dependencies:
+dev_dependencies: 
   flutter_lints: ^2.0.0
-  flutter_test:
+  flutter_test: 
     sdk: flutter
 
-flutter:
-  uses-material-design: true
-  assets:
+flutter: 
+  assets: 
     - assets/
+  uses-material-design: true
+
