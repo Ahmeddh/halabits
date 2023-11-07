@@ -19,7 +19,7 @@ class AppPages {
       binding: HomeBinding(),
     ),
     GetPage(
-      name: _Paths.ENTRY,
+      name: _Paths.entry,
       page: () => const EntryView(),
       binding: EntryBinding(),
     ),
