@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 class EntryController extends GetxController {
   //TODO: Implement EntryController
   final mnemonic = "".obs;
+  final mnemonics = "".obs;
   final count = 0.obs;
   @override
   void onInit() {
