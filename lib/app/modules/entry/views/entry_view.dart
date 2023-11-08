@@ -18,19 +18,23 @@ class EntryView extends GetView<EntryController> {
           title: const Text('EntryView'),
           centerTitle: true,
         ),
-        body: Center(
-          child: GlobalElevatedButton.elevatedButton(
-            "Generate Nmenomic",
-            GlobalButtonStyle.buttonStyle(Colors.white, Colors.black),
-            onMnemonicPressed,
-            Colors.white,
-            GlobalTextStyle.textStyle(Colors.white, 13, FontWeight.bold),
-          ),
+        body: Column(
+          children: [
+            Center(
+              child: GlobalElevatedButton.elevatedButton(
+                "Generate Nmenomic",
+                GlobalButtonStyle.buttonStyle(Colors.white, Colors.black),
+                onMnemonicPressed,
+                Colors.white,
+                GlobalTextStyle.textStyle(Colors.white, 13, FontWeight.bold),
+              ),
+            )
+          ],
         ));
   }
 
   void onMnemonicPressed() async {
     final response = await Mnemonic.create(WordCount.Words12);
-    mnemonic.value = response.asString();
+    controller.mnemonic.value = response.asString();
   }
 }
