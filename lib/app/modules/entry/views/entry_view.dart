@@ -22,16 +22,17 @@ class EntryView extends GetView<EntryController> {
               children: [
                 Center(
                     child: GlobalElevatedButton.elevatedButton(
-                      "Generate Nmenomic",
-                      GlobalButtonStyle.buttonStyle(Colors.white, Colors.black),
-                      onMnemonicPressed,
-                      Colors.white,
-                      GlobalTextStyle.textStyle(
-                          Colors.white, 13, FontWeight.bold),
-                    ),
-                    Wrap(
-                      children: 
-                    ))
+                  "Generate Nmenomic",
+                  GlobalButtonStyle.buttonStyle(Colors.white, Colors.black),
+                  onMnemonicPressed,
+                  Colors.white,
+                  GlobalTextStyle.textStyle(Colors.white, 13, FontWeight.bold),
+                )),
+                Wrap(
+                    spacing: 5,
+                    children: controller.mnemonics
+                        .map((mnemonic) => Chip(label: Text(mnemonic)))
+                        .toList())
               ],
             )));
   }
