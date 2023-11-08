@@ -39,5 +39,6 @@ class EntryView extends GetView<EntryController> {
   void onMnemonicPressed() async {
     final response = await Mnemonic.create(WordCount.Words12);
     controller.mnemonic.value = response.asString();
+    controller.mnemonics.value = controller.mnemonic.value.split(" ");
   }
 }
