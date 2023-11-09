@@ -22,7 +22,7 @@ class EntryView extends GetView<EntryController> {
               children: [
                 Center(
                     child: GlobalElevatedButton.elevatedButton(
-                  "Generate Nmenomic",
+                  "Generate Wallet",
                   GlobalButtonStyle.buttonStyle(Colors.white, Colors.black),
                   onMnemonicPressed,
                   Colors.white,
