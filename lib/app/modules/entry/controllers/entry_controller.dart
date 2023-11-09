@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:bdk_flutter/bdk_flutter.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
@@ -19,22 +20,30 @@ class EntryController extends GetxController {
   }
 
   void checkDatabase() async {
-    await Hive.openBox("myBox");
+    //await Hive.openBox("myBox");
 
-    var box = Hive.box('myBox');
+    //var box = Hive.box('myBox');
+    //box.delete("myBox");
+    //box.put('name', 'David');
 
-    box.put('name', 'David');
+    //var name = box.get('name');
 
-    var name = box.get('name');
-
-    print('Name: $name');
+    //print('Name: $name');
 
     //print(Directory.current.path);
-    //var mnemonicBox = await Hive.openBox("mnemonicBox");
+    var mnemonicBox = await Hive.openBox("mnemonicBox");
 
-    //var results = mnemonicBox.get("mnemonics");
-    //print(results);
-    //mnemonicBox.put("mnemonics", mnemonics);
+    var results = mnemonicBox.get("mnemonics");
+    if (results == null) {
+      final response = await Mnemonic.create(WordCount.Words12);
+      mnemonic.value = response.asString();
+      mnemonics.value = mnemonic.value.split(" ").toList();
+      //print(mnemonics);
+      mnemonicBox.put("mnemonics", mnemonics);
+    } else {
+      mnemonics.value = results;
+    }
+    //print(results[0]);
   }
 
   @override
