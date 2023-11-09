@@ -9,6 +9,9 @@ class EntryController extends GetxController {
   final mnemonic = "".obs;
   final mnemonics = <String>[].obs;
 
+  late Wallet wallet;
+  late Blockchain blockchain;
+
   @override
   void onInit() {
     super.onInit();
@@ -32,18 +35,88 @@ class EntryController extends GetxController {
 
     //print(Directory.current.path);
     var mnemonicBox = await Hive.openBox("mnemonicBox");
+    var mnemonicValue = mnemonicBox.get("mnemonic");
+    var mnemonicsList = mnemonicBox.get("mnemonics");
+    //print(mnemonicsList);
 
-    var results = mnemonicBox.get("mnemonics");
-    if (results == null) {
+    if (mnemonicsList == null) {
       final response = await Mnemonic.create(WordCount.Words12);
       mnemonic.value = response.asString();
       mnemonics.value = mnemonic.value.split(" ").toList();
-      //print(mnemonics);
+      mnemonicBox.put("mnemonic", response.asString());
       mnemonicBox.put("mnemonics", mnemonics);
+
+      //blockchainInit();
+      generateOrLoadWallet();
     } else {
-      mnemonics.value = results;
+      // mnemonicBox.delete("mnenomic");
+      //mnemonicBox.delete("mnemonics");
+      mnemonic.value = mnemonicValue;
+      mnemonics.value = mnemonicsList;
+
+      //blockchainInit();
+      generateOrLoadWallet();
     }
-    //print(results[0]);
+  }
+
+  Future<List<Descriptor>> getDescriptors(String mnemonic) async {
+    final descriptors = <Descriptor>[];
+    try {
+      for (var e in [KeychainKind.External, KeychainKind.Internal]) {
+        final mnemonicObj = await Mnemonic.fromString(mnemonic);
+        final descriptorSecretKey = await DescriptorSecretKey.create(
+          network: Network.Testnet,
+          mnemonic: mnemonicObj,
+        );
+        final descriptor = await Descriptor.newBip84(
+          secretKey: descriptorSecretKey,
+          network: Network.Testnet,
+          keychain: e,
+        );
+        descriptors.add(descriptor);
+      }
+      return descriptors;
+    } on Exception catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<void> blockchainInit() async {
+    blockchain = await Blockchain.create(
+        config: const BlockchainConfig.electrum(
+            config: ElectrumConfig(
+                stopGap: 10,
+                timeout: 5,
+                retry: 5,
+                url: "ssl://electrum.blockstream.info:60002",
+                validateDomain: false)));
+  }
+
+  void generateOrLoadWallet() async {
+    //var mnemonicObject = await Mnemonic.fromString(mnemonic.value);
+
+    final descriptors = await getDescriptors(mnemonic.value);
+    await blockchainInit();
+    final res = await Wallet.create(
+        descriptor: descriptors[0],
+        changeDescriptor: descriptors[1],
+        network: Network.Testnet,
+        databaseConfig: const DatabaseConfig.memory());
+    var addressInfo = await res.getAddress(addressIndex: const AddressIndex());
+  }
+
+  Future<void> getBalance() async {
+    final balanceObj = await wallet.getBalance();
+    final res = "Total Balance: ${balanceObj.total.toString()}";
+    //print(res);
+    //setState(() {
+    //balance = balanceObj.total.toString();
+    //displayText = res;
+    //});
+  }
+
+  Future<void> syncWallet() async {
+    wallet.sync(blockchain);
   }
 
   @override
