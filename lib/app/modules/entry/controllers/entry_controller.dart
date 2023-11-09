@@ -18,6 +18,9 @@ class EntryController extends GetxController {
 
   void checkDatabase() async {
     var mnemonicBox = await Hive.openBox("mnemonicBox");
+
+    mnemonicBox.get("mnemonics");
+    mnemonicBox.put("mnemonics", mnemonics);
   }
 
   @override
