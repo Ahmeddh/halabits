@@ -39,6 +39,5 @@ class EntryView extends GetView<EntryController> {
 
   void onMnemonicPressed() async {
     controller.checkDatabase();
-    /*  */
   }
 }
