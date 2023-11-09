@@ -1,10 +1,11 @@
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 
 class EntryController extends GetxController {
   //TODO: Implement EntryController
   final mnemonic = "".obs;
   final mnemonics = <String>[].obs;
-  final count = 0.obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -15,10 +16,12 @@ class EntryController extends GetxController {
     super.onReady();
   }
 
+  void checkDatabase() async {
+    var mnemonicBox = await Hive.openBox("mnemonicBox");
+  }
+
   @override
   void onClose() {
     super.onClose();
   }
-
-  void increment() => count.value++;
 }
