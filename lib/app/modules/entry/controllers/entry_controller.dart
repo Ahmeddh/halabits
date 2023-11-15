@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:bdk_flutter/bdk_flutter.dart';
 import 'package:get/get.dart';
+import 'package:halabits/app/bootstrapper.dart';
 import 'package:hive/hive.dart';
 
 class EntryController extends GetxController {
@@ -82,7 +83,7 @@ class EntryController extends GetxController {
   }
 
   Future<void> blockchainInit() async {
-    blockchain = await Blockchain.create(
+    Bootstrapper.blockchain = await Blockchain.create(
         config: const BlockchainConfig.electrum(
             config: ElectrumConfig(
                 stopGap: 10,
@@ -106,7 +107,7 @@ class EntryController extends GetxController {
   }
 
   Future<void> getBalance() async {
-    final balanceObj = await wallet.getBalance();
+    final balanceObj = await Bootstrapper.wallet.getBalance();
     final res = "Total Balance: ${balanceObj.total.toString()}";
     //print(res);
     //setState(() {
@@ -116,11 +117,12 @@ class EntryController extends GetxController {
   }
 
   Future<void> syncWallet() async {
-    wallet.sync(blockchain);
+    Bootstrapper.wallet.sync(Bootstrapper.blockchain);
   }
 
   Future<void> getNewAddress() async {
-    final res = await wallet.getAddress(addressIndex: const AddressIndex());
+    final res = await Bootstrapper.wallet
+        .getAddress(addressIndex: const AddressIndex());
     //  setState(() {
     //displayText = res.address;
     //address = res.address;
@@ -135,16 +137,16 @@ class EntryController extends GetxController {
       final txBuilderResult = await txBuilder
           .addRecipient(script, amount)
           .feeRate(1.0)
-          .finish(wallet);
-      final sbt = await wallet.sign(psbt: txBuilderResult.psbt);
+          .finish(Bootstrapper.wallet);
+      final sbt = await Bootstrapper.wallet.sign(psbt: txBuilderResult.psbt);
       final tx = await sbt.extractTx();
-      await blockchain.broadcast(tx);
+      await Bootstrapper.blockchain.broadcast(tx);
       //setState(() {
-      displayText = "Successfully broadcast $amount Sats to $addressStr";
+      //displayText = "Successfully broadcast $amount Sats to $addressStr";
       //});
     } on Exception catch (e) {
       //setState(() {
-      displayText = "Error: ${e.toString()}";
+      //displayText = "Error: ${e.toString()}";
       //});
     }
   }
