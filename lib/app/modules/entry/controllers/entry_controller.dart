@@ -119,6 +119,36 @@ class EntryController extends GetxController {
     wallet.sync(blockchain);
   }
 
+  Future<void> getNewAddress() async {
+    final res = await wallet.getAddress(addressIndex: const AddressIndex());
+    //  setState(() {
+    //displayText = res.address;
+    //address = res.address;
+    //});
+  }
+
+  Future<void> sendTx(String addressStr, int amount) async {
+    try {
+      final txBuilder = TxBuilder();
+      final address = await Address.create(address: addressStr);
+      final script = await address.scriptPubKey();
+      final txBuilderResult = await txBuilder
+          .addRecipient(script, amount)
+          .feeRate(1.0)
+          .finish(wallet);
+      final sbt = await wallet.sign(psbt: txBuilderResult.psbt);
+      final tx = await sbt.extractTx();
+      await blockchain.broadcast(tx);
+      //setState(() {
+      displayText = "Successfully broadcast $amount Sats to $addressStr";
+      //});
+    } on Exception catch (e) {
+      //setState(() {
+      displayText = "Error: ${e.toString()}";
+      //});
+    }
+  }
+
   @override
   void onClose() {
     super.onClose();
