@@ -98,6 +98,7 @@ class EntryController extends GetxController {
 
     final descriptors = await getDescriptors(mnemonic.value);
     await blockchainInit();
+
     final res = await Wallet.create(
         descriptor: descriptors[0],
         changeDescriptor: descriptors[1],
