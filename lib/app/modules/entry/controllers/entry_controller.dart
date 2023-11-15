@@ -9,8 +9,8 @@ class EntryController extends GetxController {
   final mnemonic = "".obs;
   final mnemonics = <String>[].obs;
 
-  late Wallet wallet;
-  late Blockchain blockchain;
+  //late Wallet wallet;
+  //late Blockchain blockchain;
 
   @override
   void onInit() {
