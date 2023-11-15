@@ -7,8 +7,8 @@ import 'package:path_provider/path_provider.dart';
 
 class Bootstrapper {
   static void initialize() async {
-    //late Wallet wallet;
-    //late Blockchain blockchain;
+    late Wallet wallet;
+    late Blockchain blockchain;
     //final getIt = GetIt.instance;
 
     //getIt.registerSingleton(Wallet);
