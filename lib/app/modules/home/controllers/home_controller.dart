@@ -27,7 +27,7 @@ class HomeController extends GetxController {
   }
 
   void syncWallet() async {
-    Bootstrapper.wallet.sync(Bootstrapper.blockchain);
+    await Bootstrapper.wallet.sync(Bootstrapper.blockchain);
   }
 
   void getNewAddress() async {
