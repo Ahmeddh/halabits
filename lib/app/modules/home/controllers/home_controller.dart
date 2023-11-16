@@ -38,7 +38,7 @@ class HomeController extends GetxController {
     //});
   }
 
-  Future<void> sendTx(String addressStr, int amount) async {
+  void sendTx(String addressStr, int amount) async {
     try {
       final txBuilder = TxBuilder();
       final address = await Address.create(address: addressStr);
