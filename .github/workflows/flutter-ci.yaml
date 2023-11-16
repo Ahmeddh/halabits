@@ -77,6 +77,8 @@ jobs:
       - name: Publish Release
         # uses: actions/checkout@v3
         uses: ncipollo/release-action@v1
+        permissions:
+          contents: write
         with:
           artifacts: "build/app/outputs/flutter-apk/*"
           bodyFile: "body.md"
