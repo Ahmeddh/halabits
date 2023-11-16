@@ -6,8 +6,10 @@ class HomeController extends GetxController {
   //TODO: Implement HomeController
 
   final totalBalance = "0".obs;
+
   @override
   void onInit() {
+    syncWallet();
     super.onInit();
   }
 
@@ -21,7 +23,7 @@ class HomeController extends GetxController {
     totalBalance.value = "Total Balance: ${balanceObj.total.toString()}";
   }
 
-  Future<void> syncWallet() async {
+  void syncWallet() async {
     Bootstrapper.wallet.sync(Bootstrapper.blockchain);
   }
 
