@@ -18,7 +18,7 @@ class HomeView extends GetView<HomeController> {
         body: Obx(
           () => Center(
               child: GlobalText.text(
-                  controller.address.value, Colors.blue, Colors.blue)),
+                  controller.address.value, Colors.white, Colors.blue)),
         ));
   }
 }
