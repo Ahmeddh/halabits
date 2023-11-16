@@ -17,7 +17,7 @@ class HomeView extends GetView<HomeController> {
         body: Obx(
           () => Center(
             child: Text(
-              controller.address.value.substring(0, 8),
+              controller.address.value,
               style: const TextStyle(fontSize: 20),
             ),
           ),

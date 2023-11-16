@@ -17,7 +17,8 @@ class HomeController extends GetxController {
   @override
   void onReady() {
     //getNewAddress();
-    address.value = Bootstrapper.address;
+    address.value =
+        "${Bootstrapper.address.substring(0, 8)} ... ${Bootstrapper.address.substring(34)}";
     super.onReady();
   }
 
