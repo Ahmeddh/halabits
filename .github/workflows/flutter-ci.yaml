@@ -3,8 +3,6 @@ name: Android Release
 on:
   push:
     branches: ["main"]
-    tags:
-      - "*"
 
   workflow_dispatch:
 
@@ -69,14 +67,14 @@ jobs:
         run: flutter build apk --debug --split-per-abi
 
       - name: Upload Android Release
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v3
         with:
           name: android-release
-          path: build/app/outputs/flutter-apk/*
-
-      - name: Publish Release
+          path:
+            build/app/outputs/flutter-apk/*
+            #- name: Publish Release
         # uses: actions/checkout@v3
-        uses: ncipollo/release-action@v1
-        with:
-          artifacts: "build/app/outputs/flutter-apk/*"
-          bodyFile: "body.md"
+        #uses: ncipollo/release-action@v1
+        #with:
+        # artifacts: "build/app/outputs/flutter-apk/*"
+        # bodyFile: "body.md"
