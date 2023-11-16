@@ -16,7 +16,7 @@ class HomeController extends GetxController {
 
   @override
   void onReady() {
-    //syncWallet();
+    getNewAddress();
 
     super.onReady();
   }
