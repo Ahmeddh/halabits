@@ -5,7 +5,7 @@ import 'package:halabits/app/bootstrapper.dart';
 class HomeController extends GetxController {
   //TODO: Implement HomeController
 
-  final count = 0.obs;
+  final totalBalance = "0".obs;
   @override
   void onInit() {
     super.onInit();
@@ -16,14 +16,9 @@ class HomeController extends GetxController {
     super.onReady();
   }
 
-  Future<void> getBalance() async {
+  void getBalance() async {
     final balanceObj = await Bootstrapper.wallet.getBalance();
-    final res = "Total Balance: ${balanceObj.total.toString()}";
-    //print(res);
-    //setState(() {
-    //balance = balanceObj.total.toString();
-    //displayText = res;
-    //});
+    totalBalance.value = "Total Balance: ${balanceObj.total.toString()}";
   }
 
   Future<void> syncWallet() async {
