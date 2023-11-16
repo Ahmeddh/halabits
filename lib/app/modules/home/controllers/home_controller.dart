@@ -6,6 +6,7 @@ class HomeController extends GetxController {
   //TODO: Implement HomeController
 
   final totalBalance = "0".obs;
+  final address = "".obs;
 
   @override
   void onInit() {
@@ -30,6 +31,7 @@ class HomeController extends GetxController {
   Future<void> getNewAddress() async {
     final res = await Bootstrapper.wallet
         .getAddress(addressIndex: const AddressIndex());
+    address.value = res.address;
     //  setState(() {
     //displayText = res.address;
     //address = res.address;
