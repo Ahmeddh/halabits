@@ -66,8 +66,14 @@ jobs:
       - name: Start Android Release Build
         run: flutter build apk --debug --split-per-abi
 
-      - name: Upload Android Release
-        uses: actions/upload-artifact@v2
+      - name: Push To Releases
+        uses: ncipollo/release-action@v1
         with:
-          name: android-release
-          path: build/app/outputs/bundle/release/app-release.aab
+          artifacts: "build/app/outputs/flutter-apk/*"
+          tag: v${{ github.run_number }}
+          token: ${{ secrets.TOKEN }}
+          #- name: Upload Android Release
+          #uses: actions/upload-artifact@v2
+          #with:
+          #name: android-release
+          #path: build/app/outputs/bundle/release/app-release.aab
