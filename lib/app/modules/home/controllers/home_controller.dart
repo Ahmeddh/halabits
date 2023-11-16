@@ -28,7 +28,7 @@ class HomeController extends GetxController {
     Bootstrapper.wallet.sync(Bootstrapper.blockchain);
   }
 
-  Future<void> getNewAddress() async {
+  void getNewAddress() async {
     final res = await Bootstrapper.wallet
         .getAddress(addressIndex: const AddressIndex());
     address.value = res.address;
