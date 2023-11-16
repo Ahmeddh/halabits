@@ -17,8 +17,8 @@ class HomeView extends GetView<HomeController> {
         ),
         body: Obx(
           () => Center(
-              child: GlobalText.text(
-                  controller.address.value, Colors.white, Colors.blue)),
+              child: CryptoCard.card(
+                  controller.address.value, "0", Colors.white, Colors.black)),
         ));
   }
 }

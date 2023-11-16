@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 
-class GlobalText {
-  static text(String text, Color textColor, Color backgroundColor) {
+class CryptoCard {
+  static card(
+      String address, String balance, Color textColor, Color backgroundColor) {
     return Container(
+      margin: EdgeInsets.all(10.0),
       alignment: Alignment.center,
-      height: 50,
-      width: 200,
+      height: 100,
       decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-                color: Colors.grey.shade600, spreadRadius: 1, blurRadius: 15)
+                color: Colors.grey.shade600, spreadRadius: 1, blurRadius: 5)
           ],
           borderRadius: const BorderRadius.all(Radius.circular(10.0)),
           color: backgroundColor),
-      child: Text(text,
-          style: TextStyle(color: textColor, fontWeight: FontWeight.w900)),
+      child: Text(address,
+          style: TextStyle(
+              color: textColor, fontWeight: FontWeight.w900, fontSize: 25)),
     );
   }
 }
