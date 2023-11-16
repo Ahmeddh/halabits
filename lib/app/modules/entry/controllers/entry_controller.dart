@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:bdk_flutter/bdk_flutter.dart';
 import 'package:get/get.dart';
 import 'package:halabits/app/bootstrapper.dart';
+import 'package:halabits/app/modules/home/views/home_view.dart';
 import 'package:hive/hive.dart';
 
 class EntryController extends GetxController {
@@ -104,6 +105,8 @@ class EntryController extends GetxController {
         changeDescriptor: descriptors[1],
         network: Network.Testnet,
         databaseConfig: const DatabaseConfig.memory());
+
+    Get.to(() => const HomeView());
     //var addressInfo = await res.getAddress(addressIndex: const AddressIndex());
   }
 
