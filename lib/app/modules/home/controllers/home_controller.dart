@@ -11,12 +11,13 @@ class HomeController extends GetxController {
 
   @override
   void onInit() {
-    syncWallet();
     super.onInit();
   }
 
   @override
   void onReady() {
+    //syncWallet();
+
     super.onReady();
   }
 
