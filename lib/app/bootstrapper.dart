@@ -8,7 +8,7 @@ import 'package:path_provider/path_provider.dart';
 class Bootstrapper {
   static late Wallet wallet;
   static late Blockchain blockchain;
-
+  static String address = "";
   static void initialize() async {
     //final getIt = GetIt.instance;
 
