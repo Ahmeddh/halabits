@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:halabits/app/globals/global_text.dart';
 
 import '../controllers/home_controller.dart';
 
@@ -16,11 +17,8 @@ class HomeView extends GetView<HomeController> {
         ),
         body: Obx(
           () => Center(
-            child: Text(
-              controller.address.value,
-              style: const TextStyle(fontSize: 20),
-            ),
-          ),
+              child: GlobalText.text(
+                  controller.address.value, Colors.blue, Colors.blue)),
         ));
   }
 }
