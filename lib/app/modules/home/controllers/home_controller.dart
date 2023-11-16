@@ -7,6 +7,7 @@ class HomeController extends GetxController {
 
   final totalBalance = "0".obs;
   final address = "".obs;
+  final displayMessage = "".obs;
 
   @override
   void onInit() {
@@ -51,7 +52,8 @@ class HomeController extends GetxController {
       final tx = await sbt.extractTx();
       await Bootstrapper.blockchain.broadcast(tx);
       //setState(() {
-      //displayText = "Successfully broadcast $amount Sats to $addressStr";
+      displayMessage.value =
+          "Successfully broadcast $amount Sats to $addressStr";
       //});
     } on Exception catch (e) {
       //setState(() {
