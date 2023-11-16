@@ -2,8 +2,7 @@ name: Android Release
 
 on:
   push:
-    branches: ["main"]
-  input:
+    #branches: ["main"]
     tags:
       - "*"
 
