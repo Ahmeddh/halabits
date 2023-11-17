@@ -25,7 +25,12 @@ class HomeController extends GetxController {
   void getBalance() async {
     final balanceObj = await Bootstrapper.wallet.getBalance();
     totalBalance.value = balanceObj.total.toString();
-    //totalBalance.value = "Total Balance: ${balanceObj.total.toString()}";
+
+    final transactions = await Bootstrapper.wallet.listTransactions(false);
+
+    transactions.forEach((tx) {
+      print(tx.reactive.value?.received);
+    });
   }
 
   void syncWallet() async {
