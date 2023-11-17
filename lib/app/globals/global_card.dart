@@ -22,7 +22,15 @@ class CryptoCard {
                 style: TextStyle(
                     color: textColor,
                     fontWeight: FontWeight.w900,
-                    fontSize: 25))
+                    fontSize: 25)),
+            Container(
+              height: 30,
+            ),
+            Text("${balance} SATS",
+                style: TextStyle(
+                    color: textColor,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 15))
           ],
         ));
   }
