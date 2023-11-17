@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:halabits/app/globals/global_text.dart';
+import 'package:halabits/app/globals/global_card.dart';
 
 import '../controllers/home_controller.dart';
 
