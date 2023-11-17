@@ -9,6 +9,7 @@ class Bootstrapper {
   static late Wallet wallet;
   static late Blockchain blockchain;
   static String address = "";
+  static String balance = "";
   static void initialize() async {
     //final getIt = GetIt.instance;
 
