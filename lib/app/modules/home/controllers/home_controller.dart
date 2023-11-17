@@ -16,7 +16,7 @@ class HomeController extends GetxController {
 
   @override
   void onReady() {
-    //getNewAddress();
+    syncWallet();
     address.value =
         "${Bootstrapper.address.substring(0, 8)} ... ${Bootstrapper.address.substring(34)}";
     super.onReady();
@@ -24,13 +24,13 @@ class HomeController extends GetxController {
 
   void getBalance() async {
     final balanceObj = await Bootstrapper.wallet.getBalance();
-
-    Bootstrapper.balance = balanceObj.total.toString();
+    totalBalance.value = balanceObj.total.toString();
     //totalBalance.value = "Total Balance: ${balanceObj.total.toString()}";
   }
 
   void syncWallet() async {
     await Bootstrapper.wallet.sync(Bootstrapper.blockchain);
+    getBalance();
   }
 
   void getNewAddress() async {

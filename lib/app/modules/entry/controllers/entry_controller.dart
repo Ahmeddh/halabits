@@ -99,15 +99,16 @@ class EntryController extends GetxController {
 
     final descriptors = await getDescriptors(mnemonic.value);
     await blockchainInit();
-    final res = await Wallet.create(
+    Bootstrapper.wallet = await Wallet.create(
         descriptor: descriptors[0],
         changeDescriptor: descriptors[1],
         network: Network.Testnet,
         databaseConfig: const DatabaseConfig.memory());
-    var addressInfo = await res.getAddress(addressIndex: const AddressIndex());
+    var addressInfo = await Bootstrapper.wallet
+        .getAddress(addressIndex: const AddressIndex());
 
     Bootstrapper.address = addressInfo.address;
-    Bootstrapper.balance = res.getBalance();
+    //Bootstrapper.balance = await res.getBalance();
     Get.to(() => const HomeView());
   }
 
