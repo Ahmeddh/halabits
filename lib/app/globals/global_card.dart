@@ -15,6 +15,8 @@ class CryptoCard {
             borderRadius: const BorderRadius.all(Radius.circular(10.0)),
             color: backgroundColor),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(address,
                 style: TextStyle(
