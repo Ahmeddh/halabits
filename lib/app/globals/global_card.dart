@@ -4,19 +4,24 @@ class CryptoCard {
   static card(
       String address, String balance, Color textColor, Color backgroundColor) {
     return Container(
-      margin: EdgeInsets.all(10.0),
-      alignment: Alignment.center,
-      height: 100,
-      decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-                color: Colors.grey.shade600, spreadRadius: 1, blurRadius: 5)
+        margin: EdgeInsets.all(10.0),
+        alignment: Alignment.center,
+        height: 100,
+        decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                  color: Colors.grey.shade600, spreadRadius: 1, blurRadius: 5)
+            ],
+            borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+            color: backgroundColor),
+        child: Column(
+          children: [
+            Text(address,
+                style: TextStyle(
+                    color: textColor,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 25))
           ],
-          borderRadius: const BorderRadius.all(Radius.circular(10.0)),
-          color: backgroundColor),
-      child: Text(address,
-          style: TextStyle(
-              color: textColor, fontWeight: FontWeight.w900, fontSize: 25)),
-    );
+        ));
   }
 }
