@@ -108,7 +108,7 @@ class EntryController extends GetxController {
         .getAddress(addressIndex: const AddressIndex());
 
     Bootstrapper.address = addressInfo.address;
-    //Bootstrapper.balance = await res.getBalance();
+    //print(Bootstrapper.address);
     Get.to(() => const HomeView());
   }
 
