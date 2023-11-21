@@ -19,9 +19,25 @@ class HomeView extends GetView<HomeController> {
           centerTitle: true,
         ),
         body: Obx(
-          () => Center(
-              child: CryptoCard.card(controller.address.value,
-                  controller.totalBalance.value, Colors.white, Colors.black)),
+          () => Column(children: [
+            CryptoCard.card(controller.address.value,
+                controller.totalBalance.value, Colors.white, Colors.black),
+            const SizedBox(height: 5),
+            Row(children: [
+              Expanded(
+                  child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: SizedBox(
+                          height: 50, child: sentTransactionsButton()))),
+              Expanded(
+                  child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: SizedBox(
+                          height: 50,
+                          width: double.infinity,
+                          child: receivedTransactionsButton()))),
+            ])
+          ]),
         ));
   }
 
@@ -41,7 +57,7 @@ class HomeView extends GetView<HomeController> {
   Widget receivedTransactionsButton() {
     return GlobalElevatedButton.elevatedButton(
         "Received Transactions",
-        GlobalButtonStyle.buttonStyle(Colors.white, Colors.black),
+        GlobalButtonStyle.buttonStyle(Colors.white, Colors.blue),
         onReceivedTransactionsPressed,
         Colors.white,
         GlobalTextStyle.textStyle(Colors.white, 13, FontWeight.bold));
