@@ -12,7 +12,8 @@ import 'package:ldk_node/ldk_node.dart' as ldk;
 class Bootstrapper {
   static late ldk.Node ldkNode;
   static const network = ldk.Network.Testnet;
-
+  static String address = "";
+  static const esploraURL = "https://mempool.space/testnet/api";
   static void initialize() async {
     final directory = await getApplicationDocumentsDirectory();
     Hive.init(directory.path);

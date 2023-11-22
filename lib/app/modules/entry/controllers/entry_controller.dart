@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:halabits/app/bootstrapper.dart';
 import 'package:halabits/app/modules/home/views/home_view.dart';
 import 'package:hive/hive.dart';
+import 'package:ldk_node/ldk_node.dart' as ldk;
 
 class EntryController extends GetxController {
   //TODO: Implement EntryController
@@ -41,6 +42,17 @@ class EntryController extends GetxController {
 
     mnemonic.value = mnemonicValue;
     mnemonics.value = mnemonicsList;
+
+    var myBuilder = ldk.Builder()
+        .setEntropyBip39Mnemonic(mnemonic: ldk.Mnemonic(mnemonic.value))
+        .setNetwork(Bootstrapper.network)
+        .setEsploraServer(esploraServerUrl: Bootstrapper.esploraURL);
+
+    Bootstrapper.ldkNode = await myBuilder.build();
+    await Bootstrapper.ldkNode.start();
+
+    var myAddress = await Bootstrapper.ldkNode.newOnchainAddress();
+    Bootstrapper.address = myAddress.internal;
   }
 
   @override
