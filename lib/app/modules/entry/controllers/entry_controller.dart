@@ -38,7 +38,9 @@ class EntryController extends GetxController {
     var mnemonicBox = await Hive.openBox("mnemonicBox");
     var mnemonicValue = mnemonicBox.get("mnemonic");
     var mnemonicsList = mnemonicBox.get("mnemonics");
-    //print(mnemonicsList);
+
+    mnemonic.value = mnemonicValue;
+    mnemonics.value = mnemonicsList;
   }
 
   @override
