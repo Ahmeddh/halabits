@@ -20,4 +20,22 @@ class Bootstrapper {
     final directory = await getApplicationDocumentsDirectory();
     Hive.init(directory.path);
   }
+
+  static Future<ldk.Config> initLdkConfig(
+      String path, ldk.NetAddress address) async {
+    final directory = await getApplicationDocumentsDirectory();
+    final nodePath = "${directory.path}/ldk_cache/$path";
+    final config = ldk.Config(
+        probingLiquidityLimitMultiplier: 3,
+        trustedPeers0Conf: [],
+        storageDirPath: nodePath,
+        network: ldk.Network.Regtest,
+        listeningAddress: address,
+        onchainWalletSyncIntervalSecs: 60,
+        walletSyncIntervalSecs: 20,
+        feeRateCacheUpdateIntervalSecs: 600,
+        logLevel: ldk.LogLevel.Debug,
+        defaultCltvExpiryDelta: 144);
+    return config;
+  }
 }
