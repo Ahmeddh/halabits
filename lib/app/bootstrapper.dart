@@ -11,31 +11,10 @@ import 'package:ldk_node/ldk_node.dart' as ldk;
 
 class Bootstrapper {
   static late ldk.Node ldkNode;
-  static ldk.PublicKey? publicKey;
-  static ldk.NetAddress? netAddress;
-  static ldk.Bolt11Invoice? invoice;
-  static ldk.ChannelId? channelId;
+  static const network = ldk.Network.Testnet;
 
   static void initialize() async {
     final directory = await getApplicationDocumentsDirectory();
     Hive.init(directory.path);
-  }
-
-  static Future<ldk.Config> initLdkConfig(
-      String path, ldk.NetAddress address) async {
-    final directory = await getApplicationDocumentsDirectory();
-    final nodePath = "${directory.path}/ldk_cache/$path";
-    final config = ldk.Config(
-        probingLiquidityLimitMultiplier: 3,
-        trustedPeers0Conf: [],
-        storageDirPath: nodePath,
-        network: ldk.Network.Regtest,
-        listeningAddress: address,
-        onchainWalletSyncIntervalSecs: 60,
-        walletSyncIntervalSecs: 20,
-        feeRateCacheUpdateIntervalSecs: 600,
-        logLevel: ldk.LogLevel.Debug,
-        defaultCltvExpiryDelta: 144);
-    return config;
   }
 }
