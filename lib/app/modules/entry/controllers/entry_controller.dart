@@ -53,6 +53,7 @@ class EntryController extends GetxController {
 
     var myAddress = await Bootstrapper.ldkNode.newOnchainAddress();
     Bootstrapper.address = myAddress.internal;
+    Get.to(() => const HomeView());
   }
 
   @override
