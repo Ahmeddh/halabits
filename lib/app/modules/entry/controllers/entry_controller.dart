@@ -106,7 +106,6 @@ class EntryController extends GetxController {
         databaseConfig: const DatabaseConfig.memory());
     var addressInfo = await Bootstrapper.wallet
         .getAddress(addressIndex: const AddressIndex());
-
     Bootstrapper.address = addressInfo.address;
     //print(Bootstrapper.address);
     Get.to(() => const HomeView());
