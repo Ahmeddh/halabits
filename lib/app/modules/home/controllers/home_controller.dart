@@ -11,7 +11,7 @@ class HomeController extends GetxController {
   final totalBalance = "0".obs;
   final address = "".obs;
   final displayMessage = "".obs;
-  final recieved = <Received>[].obs;
+  final received = <Received>[].obs;
   final receive = Received().obs;
 
   @override
@@ -33,7 +33,7 @@ class HomeController extends GetxController {
 
     final trans = await Bootstrapper.wallet.listTransactions(false);
 
-    final trans = await Bootstrapper.wallet.listTransactions(false);
+    //final trans = await Bootstrapper.wallet.listTransactions(false);
 
     trans.forEach((tx) {
       var receiveData = Received();
@@ -42,7 +42,7 @@ class HomeController extends GetxController {
         ..id = tx.reactive.value?.txid
         ..received = tx.reactive.value?.received.toString()
         ..fee = tx.reactive.value?.fee.toString();
-      recieved.add(receiveData);
+      received.add(receiveData);
     });
   }
 
