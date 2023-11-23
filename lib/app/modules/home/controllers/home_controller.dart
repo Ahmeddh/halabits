@@ -1,6 +1,9 @@
+import 'dart:ffi';
+
 import 'package:bdk_flutter/bdk_flutter.dart';
 import 'package:get/get.dart';
 import 'package:halabits/app/bootstrapper.dart';
+import 'package:halabits/app/modules/home/received_model.dart';
 
 class HomeController extends GetxController {
   //TODO: Implement HomeController
@@ -8,7 +11,9 @@ class HomeController extends GetxController {
   final totalBalance = "0".obs;
   final address = "".obs;
   final displayMessage = "".obs;
-  final transactions = [].obs;
+  final recieved = <Received>[].obs;
+  final receive = Received().obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -28,10 +33,16 @@ class HomeController extends GetxController {
 
     final trans = await Bootstrapper.wallet.listTransactions(false);
 
-    transactions.value = await Bootstrapper.wallet.listTransactions(false);
+    final trans = await Bootstrapper.wallet.listTransactions(false);
 
     trans.forEach((tx) {
-      print(tx.reactive.value?.received);
+      var receiveData = Received();
+
+      receiveData
+        ..id = tx.reactive.value?.txid
+        ..received = tx.reactive.value?.received.toString()
+        ..fee = tx.reactive.value?.fee.toString();
+      recieved.add(receiveData);
     });
   }
 
