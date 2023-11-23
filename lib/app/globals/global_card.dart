@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:halabits/app/bootstrapper.dart';
 
 class CryptoCard {
   static card(
@@ -18,11 +21,24 @@ class CryptoCard {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(address,
-                style: TextStyle(
-                    color: textColor,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 25)),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Text(address,
+                  style: TextStyle(
+                      color: textColor,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 25)),
+              IconButton(
+                  onPressed: () async {
+                    await Clipboard.setData(
+                        ClipboardData(text: Bootstrapper.address.toString()));
+                    Get.snackbar(
+                        "Halabits Wallet", "Address copied to clipboard");
+                  },
+                  icon: Icon(
+                    Icons.copy,
+                    color: Colors.white,
+                  ))
+            ]),
             Container(
               height: 30,
             ),
