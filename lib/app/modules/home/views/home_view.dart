@@ -5,6 +5,7 @@ import 'package:halabits/app/globals/global_button_style.dart';
 import 'package:halabits/app/globals/global_card.dart';
 import 'package:halabits/app/globals/global_elevated_button.dart';
 import 'package:halabits/app/globals/global_text_style.dart';
+import 'package:halabits/app/modules/home/views/received_view.dart';
 
 import '../controllers/home_controller.dart';
 
@@ -53,7 +54,7 @@ class HomeView extends GetView<HomeController> {
             child: const TabBarView(children: [
               Text("Home Body"),
               Text("Articles Body"),
-              Text("User Body"),
+              ReceivedView(),
             ]),
           ),
         ],
