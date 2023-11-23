@@ -36,7 +36,15 @@ class HomeView extends GetView<HomeController> {
                           height: 50,
                           width: double.infinity,
                           child: receivedTransactionsButton()))),
-            ])
+            ]),
+            const TabBar(
+              indicatorColor: Colors.white,
+              tabs: [
+                Tab(text: 'Trasfers', icon: Icon(Icons.arrow_upward)),
+                Tab(text: 'Received', icon: Icon(Icons.arrow_downward)),
+                Tab(text: 'Send', icon: Icon(Icons.arrow_right)),
+              ],
+            )
           ]),
         ));
   }
