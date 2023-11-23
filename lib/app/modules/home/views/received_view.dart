@@ -9,6 +9,9 @@ class ReceivedView extends GetView<HomeController> {
     return Scaffold(
         body: Obx(() => ListView(
               padding: const EdgeInsets.all(8),
+              children: controller.transactions
+                  .map((tx) => Text(tx.reactive.value?.received))
+                  .toList(),
             )));
   }
 }
