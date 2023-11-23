@@ -8,7 +8,7 @@ class HomeController extends GetxController {
   final totalBalance = "0".obs;
   final address = "".obs;
   final displayMessage = "".obs;
-
+  final transactions = [].obs;
   @override
   void onInit() {
     super.onInit();
@@ -26,9 +26,11 @@ class HomeController extends GetxController {
     final balanceObj = await Bootstrapper.wallet.getBalance();
     totalBalance.value = balanceObj.total.toString();
 
-    final transactions = await Bootstrapper.wallet.listTransactions(false);
+    final trans = await Bootstrapper.wallet.listTransactions(false);
 
-    transactions.forEach((tx) {
+    transactions.value = await Bootstrapper.wallet.listTransactions(false);
+
+    trans.forEach((tx) {
       print(tx.reactive.value?.received);
     });
   }
