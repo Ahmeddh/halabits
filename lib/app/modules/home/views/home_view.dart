@@ -37,9 +37,15 @@ class HomeView extends GetView<HomeController> {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           const TabBar(labelColor: Colors.black, tabs: [
-            Tab(text: "Home"),
-            Tab(text: "Articles"),
-            Tab(text: "User"),
+            Tab(
+              text: "Transfer",
+              icon: Icon(Icons.arrow_right_alt),
+            ),
+            Tab(
+              text: "Sent",
+              icon: Icon(Icons.arrow_upward),
+            ),
+            Tab(text: "Received", icon: Icon(Icons.arrow_downward)),
           ]),
           SizedBox(
             //Add this to give height
