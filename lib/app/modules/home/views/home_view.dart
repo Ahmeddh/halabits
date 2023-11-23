@@ -23,51 +23,35 @@ class HomeView extends GetView<HomeController> {
             CryptoCard.card(controller.address.value,
                 controller.totalBalance.value, Colors.white, Colors.black),
             const SizedBox(height: 5),
-            Row(children: [
-              Expanded(
-                  child: Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: SizedBox(
-                          height: 50, child: sentTransactionsButton()))),
-              Expanded(
-                  child: Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: SizedBox(
-                          height: 50,
-                          width: double.infinity,
-                          child: receivedTransactionsButton()))),
-            ]),
-            const TabBar(
-              indicatorColor: Colors.white,
-              tabs: [
-                Tab(text: 'Trasfers', icon: Icon(Icons.arrow_upward)),
-                Tab(text: 'Received', icon: Icon(Icons.arrow_downward)),
-                Tab(text: 'Send', icon: Icon(Icons.arrow_right)),
-              ],
-            )
+            SingleChildScrollView(
+              child: tabSection(context),
+            ),
           ]),
         ));
   }
 
-  void onSentTransactionsPressed() {}
-
-  Widget sentTransactionsButton() {
-    return GlobalElevatedButton.elevatedButton(
-        "Sent Transactions",
-        GlobalButtonStyle.buttonStyle(Colors.white, Colors.blue),
-        onSentTransactionsPressed,
-        Colors.white,
-        GlobalTextStyle.textStyle(Colors.white, 13, FontWeight.bold));
-  }
-
-  void onReceivedTransactionsPressed() {}
-
-  Widget receivedTransactionsButton() {
-    return GlobalElevatedButton.elevatedButton(
-        "Received Transactions",
-        GlobalButtonStyle.buttonStyle(Colors.white, Colors.blue),
-        onReceivedTransactionsPressed,
-        Colors.white,
-        GlobalTextStyle.textStyle(Colors.white, 13, FontWeight.bold));
+  Widget tabSection(BuildContext context) {
+    return DefaultTabController(
+      length: 3,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          const TabBar(labelColor: Colors.black, tabs: [
+            Tab(text: "Home"),
+            Tab(text: "Articles"),
+            Tab(text: "User"),
+          ]),
+          SizedBox(
+            //Add this to give height
+            height: MediaQuery.of(context).size.height * 0.50,
+            child: const TabBarView(children: [
+              Text("Home Body"),
+              Text("Articles Body"),
+              Text("User Body"),
+            ]),
+          ),
+        ],
+      ),
+    );
   }
 }
