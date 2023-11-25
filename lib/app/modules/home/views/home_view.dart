@@ -4,8 +4,10 @@ import 'package:get/get.dart';
 import 'package:halabits/app/globals/global_button_style.dart';
 import 'package:halabits/app/globals/global_card.dart';
 import 'package:halabits/app/globals/global_elevated_button.dart';
+import 'package:halabits/app/globals/global_text_form.dart';
 import 'package:halabits/app/globals/global_text_style.dart';
 import 'package:halabits/app/modules/home/views/received_view.dart';
+import 'package:halabits/app/modules/home/views/send_view.dart';
 
 import '../controllers/home_controller.dart';
 
@@ -15,20 +17,18 @@ class HomeView extends GetView<HomeController> {
   Widget build(BuildContext context) {
     Get.lazyPut<HomeController>(() => HomeController(), fenix: true);
     return Scaffold(
-        appBar: AppBar(
-          title: const Text('HomeView'),
-          centerTitle: true,
-        ),
-        body: Obx(
-          () => Column(children: [
+      appBar: AppBar(
+        title: const Text('HomeView'),
+        centerTitle: true,
+      ),
+      body: Obx(() => SingleChildScrollView(
+              child: Column(children: [
             CryptoCard.card(controller.address.value,
                 controller.totalBalance.value, Colors.white, Colors.black),
             const SizedBox(height: 5),
-            SingleChildScrollView(
-              child: tabSection(context),
-            ),
-          ]),
-        ));
+            tabSection(context),
+          ]))),
+    );
   }
 
   Widget tabSection(BuildContext context) {
@@ -51,10 +51,10 @@ class HomeView extends GetView<HomeController> {
           SizedBox(
             //Add this to give height
             height: MediaQuery.of(context).size.height * 0.50,
-            child: const TabBarView(children: [
-              Text("Home Body"),
-              Text("Articles Body"),
-              ReceivedView(),
+            child: TabBarView(children: [
+              SendView(),
+              const Text("Articles Body"),
+              const ReceivedView(),
             ]),
           ),
         ],

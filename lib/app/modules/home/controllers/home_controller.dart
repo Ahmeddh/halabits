@@ -1,9 +1,8 @@
-import 'dart:ffi';
-
 import 'package:bdk_flutter/bdk_flutter.dart';
 import 'package:get/get.dart';
 import 'package:halabits/app/bootstrapper.dart';
 import 'package:halabits/app/modules/home/received_model.dart';
+import 'dart:async';
 
 class HomeController extends GetxController {
   //TODO: Implement HomeController
@@ -13,18 +12,27 @@ class HomeController extends GetxController {
   final displayMessage = "".obs;
   final received = <Received>[].obs;
   final receive = Received().obs;
+  final isSending = false.obs;
+
+  final receiverAddress = "".obs;
+  final amount = 0.obs;
+
+  Timer? timer;
 
   @override
   void onInit() {
     super.onInit();
+
+    //isSending.value = true;
   }
 
   @override
   void onReady() {
     syncWallet();
-    address.value =
-        "${Bootstrapper.address.substring(0, 8)} ... ${Bootstrapper.address.substring(34)}";
+
     super.onReady();
+
+//    isSending.value = true;
   }
 
   void getBalance() async {
@@ -32,9 +40,8 @@ class HomeController extends GetxController {
     totalBalance.value = balanceObj.total.toString();
 
     final trans = await Bootstrapper.wallet.listTransactions(false);
-
     //final trans = await Bootstrapper.wallet.listTransactions(false);
-
+    received.clear();
     trans.forEach((tx) {
       var receiveData = Received();
 
@@ -48,7 +55,13 @@ class HomeController extends GetxController {
 
   void syncWallet() async {
     await Bootstrapper.wallet.sync(Bootstrapper.blockchain);
-    getBalance();
+
+    address.value =
+        "${Bootstrapper.address.substring(0, 8)} ... ${Bootstrapper.address.substring(34)}";
+
+    timer = Timer.periodic(const Duration(seconds: 3), (timer) {
+      getBalance();
+    });
   }
 
   void getNewAddress() async {
@@ -61,13 +74,15 @@ class HomeController extends GetxController {
     //});
   }
 
-  void sendTx(String addressStr, int amount) async {
+  void sendTx() async {
     try {
+      print(receiverAddress.value);
+      isSending.value = true;
       final txBuilder = TxBuilder();
-      final address = await Address.create(address: addressStr);
+      final address = await Address.create(address: receiverAddress.value);
       final script = await address.scriptPubKey();
       final txBuilderResult = await txBuilder
-          .addRecipient(script, amount)
+          .addRecipient(script, amount.value)
           .feeRate(1.0)
           .finish(Bootstrapper.wallet);
       final sbt = await Bootstrapper.wallet.sign(psbt: txBuilderResult.psbt);
@@ -75,7 +90,11 @@ class HomeController extends GetxController {
       await Bootstrapper.blockchain.broadcast(tx);
       //setState(() {
       displayMessage.value =
-          "Successfully broadcast $amount Sats to $addressStr";
+          "Successfully broadcast ${amount.value} Sats to ${receiverAddress.value}";
+
+      Get.snackbar("Halabits", displayMessage.value);
+
+      isSending.value = false;
       //});
     } on Exception catch (e) {
       //setState(() {

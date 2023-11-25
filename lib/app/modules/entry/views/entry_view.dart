@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:get_it/get_it.dart';
 import 'package:halabits/app/globals/global_button_style.dart';
 import 'package:halabits/app/globals/global_elevated_button.dart';
+import 'package:halabits/app/globals/global_text_form.dart';
 import 'package:halabits/app/globals/global_text_style.dart';
 
 import '../controllers/entry_controller.dart';
@@ -32,7 +33,7 @@ class EntryView extends GetView<EntryController> {
                     spacing: 5,
                     children: controller.mnemonics
                         .map((mnemonic) => Chip(label: Text(mnemonic)))
-                        .toList())
+                        .toList()),
               ],
             )));
   }

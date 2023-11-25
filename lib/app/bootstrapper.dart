@@ -10,6 +10,7 @@ class Bootstrapper {
   static late Blockchain blockchain;
   static String address = "";
   static String balance = "";
+
   static void initialize() async {
     //final getIt = GetIt.instance;
 

@@ -10,7 +10,7 @@ class EntryController extends GetxController {
   //TODO: Implement EntryController
   final mnemonic = "".obs;
   final mnemonics = <String>[].obs;
-
+  final address = "".obs;
   //late Wallet wallet;
   //late Blockchain blockchain;
 
